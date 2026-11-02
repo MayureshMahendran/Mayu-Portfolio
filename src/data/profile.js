@@ -14,8 +14,8 @@ const profile = {
   degree: "B.Sc. in Computer Science",
   freelance: "Available",
   languages: "English, Tamil",
-  profileImage: "/src/assets/Profile.png",
-  aboutImage: "/src/assets/Profile2.png",
+  profileImage: "/public/images/Profile.png",
+  aboutImage: "/public/images/Profile2.png",
   heroBg: "/src/images/background/hero-bg.jpg",
   resumeUrl: "/src/files/Mayuresh_Mahendran_resume.pdf ",
   details: [
