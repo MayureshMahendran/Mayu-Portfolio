@@ -6,46 +6,17 @@ import SectionTitle from '../components/SectionTitle';
 import ProjectCard from '../components/ProjectCard';
 import Button from '../components/Button';
 
-const categories = ['All', 'Web Applications', 'Business Systems'];
-
 const Projects = () => {
-  const [activeCategory, setActiveCategory] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
 
-  const filteredProjects =
-    activeCategory === 'All'
-      ? projects
-      : projects.filter((p) => p.category === activeCategory);
-
   return (
-    <section id="portfolio" className="relative py-20 bg-[#060a16] border-t border-[#121929]">
-      <SectionTitle title="Portfolio" />
+    <section id="projects" className="relative py-20 bg-[#060a16] border-t border-[#121929]">
+      <SectionTitle title="Projects" />
 
       <div className="container">
-        {/* Category Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
-          {categories.map((category) => {
-            const isActive = activeCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setActiveCategory(category)}
-                className={`px-5 py-2 rounded-full text-xs sm:text-sm font-medium font-['Roboto'] uppercase tracking-wider transition-all duration-300 cursor-pointer ${
-                  isActive
-                    ? 'bg-[#fec544] text-[#070d1b] font-semibold shadow-[0_4px_15px_rgba(254,197,68,0.35)]'
-                    : 'bg-[#101624] text-[#a9adb8] border border-[#1a2337] hover:border-[#fec544]/50 hover:text-[#fdfeff]'
-                }`}
-              >
-                {category}
-              </button>
-            );
-          })}
-        </div>
-
         {/* Project Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project) => (
+          {projects.map((project) => (
             <ProjectCard
               key={project.id}
               project={project}
@@ -106,7 +77,7 @@ const Projects = () => {
                 )}
                 {selectedProject.year && (
                   <div>
-                    <span className="text-[#7c8394] block font-mono">Timeline:</span>
+                    <span className="text-[#7c8394] block font-mono">Year:</span>
                     <span className="font-semibold text-[#fdfeff]">{selectedProject.year}</span>
                   </div>
                 )}
@@ -143,7 +114,7 @@ const Projects = () => {
 
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-[#182338]">
-                {selectedProject.liveDemoUrl ? (
+                {/* {selectedProject.liveDemoUrl ? (
                   <Button
                     variant="primary"
                     href={selectedProject.liveDemoUrl}
@@ -156,7 +127,7 @@ const Projects = () => {
                   <span className="text-xs text-[#7e8596] italic">
                     Enterprise / private client solution (Internal network)
                   </span>
-                )}
+                )} */}
 
                 {selectedProject.githubUrl && (
                   <Button

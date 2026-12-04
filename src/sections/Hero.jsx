@@ -18,7 +18,7 @@ const Hero = () => {
 
   const scrollToProjects = (e) => {
     e.preventDefault();
-    const el = document.getElementById('portfolio');
+    const el = document.getElementById('projects');
     if (el) {
       const topOffset = 80;
       const elementPosition = el.getBoundingClientRect().top;
