@@ -14,7 +14,7 @@ const profile = {
   freelance: "Available",
   languages: "English, Tamil",
 profileImage: "/images/Profile.png",
-aboutImage: "/images/profile1.png",
+aboutImage: "/images/profile3.png",
 heroBg: "/images/background/hero-bg.jpg",
 resumeUrl: "/Mayuresh_Mahendran_resume.pdf",
   details: [
